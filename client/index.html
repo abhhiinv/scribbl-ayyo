@@ -200,7 +200,9 @@
 
         <!-- Center: Canvas -->
         <div class="panel game-canvas-container">
-          <canvas id="drawing-canvas"></canvas>
+          <div class="canvas-stage">
+            <canvas id="drawing-canvas" width="800" height="600"></canvas>
+          </div>
           <div id="canvas-overlay" class="hidden">
             <div id="overlay-message">Waiting for round to start...</div>
             <div id="word-selection" class="hidden">
@@ -218,17 +220,9 @@
 
             <div class="tools-group">
               <button id="tool-pencil" class="tool-btn active" title="Pencil">✏️</button>
-              <button id="tool-eraser" class="tool-btn" title="Eraser">🧼</button>
               <button id="tool-fill" class="tool-btn" title="Fill">🪣</button>
               <button id="tool-undo" class="tool-btn" title="Undo (Ctrl+Z)" disabled>↩️</button>
               <button id="tool-clear" class="tool-btn" title="Clear All">🗑️</button>
-            </div>
-
-            <div class="brush-sizes">
-              <div class="brush-size small active" data-size="4"></div>
-              <div class="brush-size medium" data-size="10"></div>
-              <div class="brush-size large" data-size="20"></div>
-              <div class="brush-size xlarge" data-size="35"></div>
             </div>
           </div>
         </div>

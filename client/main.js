@@ -240,22 +240,23 @@ function init() {
 
 function initializeColorPalette() {
     const colors = [
-        '#000000', '#ffffff', '#ff0000', '#00ff00', '#0000ff', '#ffff00',
-        '#ff00ff', '#00ffff', '#ffa500', '#800080', '#808080', '#a52a2a'
+        '#ffffff', '#c1c1c1', '#ef130b', '#ff7100', '#ffe400', '#00cc00',
+        '#00ff99', '#00b2ff', '#231fd3', '#a300ba', '#ff69b4', '#ffd1b3',
+        '#000000', '#4c4c4c', '#740b07', '#c23800', '#e8a200', '#005510',
+        '#008080', '#00569e', '#0e0865', '#550069', '#a0522d', '#63300d'
     ];
 
     const palette = document.getElementById('color-palette');
-    colors.forEach((color, i) => {
+    colors.forEach((color) => {
         const swatch = document.createElement('div');
         swatch.className = 'color-swatch';
-        if (i === 0) swatch.classList.add('active');
+        if (color === '#000000') swatch.classList.add('active');
         swatch.style.backgroundColor = color;
         swatch.dataset.color = color;
         swatch.addEventListener('click', () => {
             document.querySelector('.color-swatch.active')?.classList.remove('active');
             swatch.classList.add('active');
             currentColor = color;
-            if (currentTool === 'eraser') setActiveTool('pencil');
         });
         palette.appendChild(swatch);
     });
@@ -266,10 +267,14 @@ function showScreen(screenName) {
     Object.values(screens).forEach(s => s.classList.add('hidden'));
     screens[screenName].classList.remove('hidden');
     gameState.screen = screenName;
+    document.body.classList.toggle('in-game-mobile', screenName === 'game');
     if (screenName === 'lobby' || screenName === 'game' || screenName === 'gameover') {
         ensureHistoryGuard();
     }
-    if (screenName === 'game') setTimeout(resizeCanvas, 100);
+    if (screenName === 'game') {
+        syncMobileViewportHeight();
+        setTimeout(resizeCanvas, 100);
+    }
 }
 
 // --- AVATAR ---
@@ -442,7 +447,7 @@ function draw(e) {
     }
 
     const [x, y] = getCoordinates(e);
-    const color = currentTool === 'eraser' ? '#ffffff' : currentColor;
+    const color = currentColor;
 
     drawLine(lastX, lastY, x, y, color, currentSize);
     const lineData = { from: { x: lastX, y: lastY }, to: { x, y }, color, size: currentSize, strokeId: currentStrokeId };
@@ -590,6 +595,23 @@ function replayCanvasActions() {
 // Fixed canvas resolution for consistency across all clients
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
+
+function syncMobileViewportHeight() {
+    if (window.innerWidth <= 600 && window.visualViewport) {
+        document.documentElement.style.setProperty('--mobile-vh', `${window.visualViewport.height}px`);
+        if (gameState.screen === 'game') {
+            window.scrollTo(0, 0);
+            gameChatMessages.scrollTop = gameChatMessages.scrollHeight;
+        }
+    } else {
+        document.documentElement.style.removeProperty('--mobile-vh');
+    }
+}
+
+if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncMobileViewportHeight);
+}
+window.addEventListener('resize', syncMobileViewportHeight);
 
 function resizeCanvas() {
     // Use fixed resolution - CSS handles the visual scaling
@@ -757,6 +779,12 @@ lobbyChatInput.addEventListener('keypress', (e) => {
 gameChatInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') sendChat(gameChatInput.value, 'game');
 });
+gameChatInput.addEventListener('focus', () => {
+    setTimeout(() => {
+        syncMobileViewportHeight();
+        gameChatMessages.scrollTop = gameChatMessages.scrollHeight;
+    }, 150);
+});
 
 [settingRounds, settingDrawTime, settingWordCount, settingCustomWords, settingMyWordsOnly, settingHints, settingDifficulty].forEach(input => {
     input.addEventListener('change', () => {
@@ -789,7 +817,6 @@ function performUndo() {
 }
 
 document.getElementById('tool-pencil').addEventListener('click', () => setActiveTool('pencil'));
-document.getElementById('tool-eraser').addEventListener('click', () => setActiveTool('eraser'));
 document.getElementById('tool-fill').addEventListener('click', () => setActiveTool('fill'));
 toolUndo.addEventListener('click', performUndo);
 document.getElementById('tool-clear').addEventListener('click', () => {
@@ -805,14 +832,6 @@ document.addEventListener('keydown', (e) => {
         e.preventDefault();
         performUndo();
     }
-});
-
-document.querySelectorAll('.brush-size').forEach(sizeBtn => {
-    sizeBtn.addEventListener('click', () => {
-        document.querySelector('.brush-size.active')?.classList.remove('active');
-        sizeBtn.classList.add('active');
-        currentSize = parseInt(sizeBtn.dataset.size);
-    });
 });
 
 canvas.addEventListener('mousedown', startDrawing);

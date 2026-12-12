@@ -52,55 +52,48 @@ function normalizeTextHard(str) {
 }
 
 const WORDS_EN = [
-  "apple", "banana", "carrot", "dog", "elephant", "fish", "guitar", "house", "ice cream", "jellyfish",
-  "kite", "lion", "moon", "nest", "orange", "penguin", "queen", "rabbit", "sun", "tree",
-  "umbrella", "violin", "watermelon", "xylophone", "yacht", "zebra", "airplane", "ball", "cat", "door",
-  "desk", "blackboard", "sharpener", "compass", "sketchbook", "bicycle", "scooter", "hide and seek", "marbles", "chess",
-  "excursion", "break", "bag", "pencil case", "jump rope", "keyboard", "mouse", "monitor", "printer", "robot",
-  "cable", "usb", "internet", "password", "algorithm", "program", "email", "tablet", "laptop", "microphone",
-  "zeus", "hercules", "centaur", "olympus", "pegasus", "minotaur", "chimera", "poseidon", "athena", "achilles",
-  "trojan horse", "kolokotronis", "bouboulina", "tsarouchi", "foustanela", "banner", "secret school", "karaiskakis", "kanaris", "souli",
-  "mesolongi", "blue bin", "composting", "glass", "paper", "aluminum", "plastic", "batteries", "environment", "ecology",
-  "mercury", "venus", "earth", "mars", "saturn", "uranus", "comet", "asteroid", "pomegranate", "fig",
-  "cherry", "pear", "broccoli", "eggplant", "zucchini", "okra", "moussaka", "pastitsio", "bean soup", "stuffed vegetables",
-  "souvlaki", "strawberry", "tomato", "paris", "london", "rome", "athens", "constantinople", "eiffel tower", "parthenon",
-  "colosseum", "big ben", "pyramides", "great wall of china", "mountain", "waterfall", "forest", "island", "volcano", "ocean",
-  "thunder", "lightning", "rainbow", "hurricane", "blizzard", "foggy", "greenhouse", "pollution", "solar power", "wildlife",
-  "habitat", "software", "database", "wireless", "camera", "experiment", "microscope", "gravity", "oxygen", "molecule",
-  "telescope", "astronaut", "galaxy", "satellite", "orbit", "spaceship", "brave", "creative", "honest", "patient",
-  "generous", "grumpy", "scientist", "architect", "journalist", "pilot", "engineer", "musician", "excited", "confused",
-  "nervous", "exhausted", "proud", "helicopter", "submarine", "railway", "backpack", "map", "passport", "destination",
-  "souvenir", "microwave", "wardrobe", "mirror", "balcony", "fireplace", "century", "calendar", "memory", "dream",
-  "knowledge", "adventure"
-];
+  // Pop Culture & Characters
+  "batman", "spiderman", "superman", "iron man", "hulk", "captain america", "harry potter", "mickey mouse", "tom and jerry", "doraemon",
+  "shinchan", "pikachu", "mr bean", "charlie chaplin", "ben 10", "chhota bheem", "shaktimaan", "mayavi", "luttappi", "dinkan",
+  "kuttoosan", "hanuman", "ganesha", "maveli", "zombie", "vampire", "mermaid", "genie", "alien", "robot",
 
-const WORDS_GR = [
-  "σπίτι", "δέντρο", "σκύλος", "γάτα", "ήλιος", "φεγγάρι", "νερό", "φωτιά", "αέρας", "σύννεφο",
-  "βουνό", "θάλασσα", "ποτάμι", "ψάρι", "πουλί", "αμάξι", "ποδήλατο", "μπάλα", "βιβλίο", "καρέκλα",
-  "τραπέζι", "πόρτα", "παράθυρο", "κλειδί", "ρολόι", "τηλέφωνο", "χέρι", "πόδι", "μάτι", "μύτη",
-  "στόμα", "αυτί", "μαλλιά", "καπέλο", "παπούτσι", "μπλούζα", "παντελόνι", "φόρεμα", "καρδιά", "αστέρι",
-  "κύκλος", "τετράγωνο", "τρίγωνο", "γραμμή", "βροχή", "χιόνι", "αστραπή", "κεραυνός", "φως", "σκοτάδι",
-  "κέικ", "ψωμί", "μήλο", "μπανάνα", "πορτοκάλι", "σταφύλι", "πιρούνι", "κουτάλι", "μαχαίρι", "πιάτο",
-  "φλιτζάνι", "γυαλί", "λουλούδι", "γρασίδι", "πέτρα", "δρόμος", "γέφυρα", "βάρκα", "πλοίο", "αεροπλάνο",
-  "τρένο", "λεωφορείο", "ασανσέρ", "σκάλα", "χαρτί", "μολύβι", "σβήστρα", "κανόνας", "σχολείο", "δάσκαλος",
-  "μαθητής", "γιατρός", "αστυνόμος", "πυροσβέστης", "μάγειρας", "μουσική", "τραγούδι", "χορός", "ύπνος", "ξύπνιος",
-  "τρέξιμο", "περπάτημα", "γέλιο", "κλάμα", "φιλί", "αγκαλιά", "δώρο", "χρήματα",
-  "θρανίο", "μαυροπίνακας", "ξύστρα", "διαβήτης", "μπλοκ ζωγραφικής", "πατίνι", "κρυφτό", "βόλοι", "σκάκι", "εκδρομή",
-  "διάλειμμα", "τσάντα", "κασετίνα", "σχοινάκι", "πληκτρολόγιο", "ποντίκι", "οθόνη", "εκτυπωτής", "ρομπότ", "καλώδιο",
-  "usb", "διαδίκτυο", "κωδικός", "αλγόριθμος", "πρόγραμμα", "email", "tablet", "laptop", "μικρόφωνο", "δίας",
-  "ηρακλής", "κένταυρος", "όλυμπος", "πήγασος", "μινώταυρος", "χίμαιρα", "ποσειδώνας", "αθηνά", "αχιλλέας", "δούρειος ίππος",
-  "κολοκοτρώνης", "μπουμπουλίνα", "τσαρούχι", "φουστανέλα", "λάβαρο", "κρυφό σχολειό", "καραϊσκάκης", "κανάρης", "σούλι", "μεσολόγγι",
-  "μπλε κάδος", "κομποστοποίηση", "αλουμίνιο", "πλαστικό", "μπαταρίες", "περιβάλλον", "οικολογία", "ερμής", "αφροδίτη", "γη",
-  "άρης", "κρόνος", "ουρανός", "κομήτης", "αστεροειδής", "ρόδι", "σύκο", "κεράσι", "καρπούζι", "αχλάδι",
-  "μπρόκολο", "μελιτζάνα", "κολοκύθι", "μπάμια", "μουσακάς", "παστίτσιο", "φασολάδα", "γεμιστά", "σουβλάκι", "φράουλα",
-  "ντομάτα", "παρίσι", "λονδίνο", "ρώμη", "αθήνα", "κωνσταντινούπολη", "πύργος του άιφελ", "παρθενώνας", "κολοσσαίο", "μπιγκ μπεν",
-  "πυραμίδες", "σινικό τείχος", "καταρράκτης", "δάσος", "νησί", "ηφαίστειο", "ωκεανός", "βροντή", "ουράνιο τόξο", "τυφώνας",
-  "χιονοθύελλα", "ομίχλη", "θερμοκήπιο", "μόλυνση", "ηλιακή ενέργεια", "άγρια ζωή", "βιότοπος", "λογισμικό", "βάση δεδομένων", "ασύρματο",
-  "κάμερα", "πείραμα", "μικροσκόπιο", "βαρύτητα", "οξυγόνο", "μόριο", "τηλεσκόπιο", "αστροναύτης", "γαλαξίας", "δορυφόρος",
-  "τροχιά", "διαστημόπλοιο", "γενναίος", "δημιουργικός", "ειλικρινής", "υπομονετικός", "γενναιόδωρος", "γκρινιάρης", "επιστήμονας", "αρχιτέκτονας",
-  "δημοσιογράφος", "πιλότος", "μηχανικός", "μουσικός", "ενθουσιασμένος", "μπερδεμένος", "νευρικός", "εξαντλημένος", "περήφανος", "ελικόπτερο",
-  "υποβρύχιο", "σιδηρόδρομος", "σακίδιο", "πυξίδα", "χάρτης", "διαβατήριο", "προορισμός", "σουβενίρ", "φούρνος μικροκυμάτων", "ντουλάπα",
-  "καθρέφτης", "μπαλκόνι", "τζάκι", "αιώνας", "ημερολόγιο", "μνήμη", "όνειρο", "γνώση", "περιπέτεια"
+  // Animals & Creatures
+  "flamingo", "chameleon", "tiger", "cobra", "mongoose", "elephant", "octopus", "seahorse", "peacock", "hedgehog",
+  "kangaroo", "buffalo", "hammerhead shark", "monkey", "scorpion", "lobster", "frog", "ostrich", "bat", "mosquito",
+  "pufferfish", "parrot", "snail", "crow", "squirrel", "gorilla", "giraffe", "crocodile", "jellyfish", "camel",
+
+  // Food & Drink
+  "dosa", "idli", "puttu", "appam", "samosa", "pineapple", "jackfruit", "jalebi", "laddu", "popcorn",
+  "lollipop", "biryani", "pani puri", "cupcake", "donut", "watermelon", "coconut", "chili pepper", "pappadam", "fried egg",
+  "tender coconut", "banana chips", "sadya", "banana peel", "onion", "carrot", "chapati", "pizza", "burger", "ice cream",
+
+  // Actions & Scenarios
+  "sleepwalking", "bowling", "carrom", "kabaddi", "juggling", "skydiving", "gilli danda", "tug of war", "arm wrestling", "boxing",
+  "sneezing", "sunburn", "weightlifting", "kite flying", "high five", "rock paper scissors", "cricket", "pillow fight", "karate chop", "cartwheel",
+  "kathakali", "yoga", "surfing", "skateboarding", "fishing", "tightrope", "facepalm", "yawning", "crying", "flexing",
+
+  // Everyday Objects & Gadgets
+  "cactus", "hourglass", "chainsaw", "pressure cooker", "magnifying glass", "compass", "padlock", "anchor", "wheelbarrow", "coconut scraper",
+  "toothbrush", "toilet paper", "plunger", "rubber duck", "ceiling fan", "nilavilakku", "mosquito bat", "grinding stone", "loudspeaker", "binoculars",
+  "stapler", "paperclip", "safety pin", "zipper", "umbrella", "shopping cart", "trampoline", "hammock", "bunk bed", "ladder",
+
+  // Landmarks, Places & Vehicles
+  "eiffel tower", "statue of liberty", "pyramids", "taj mahal", "charminar", "igloo", "lighthouse", "windmill", "treehouse", "castle",
+  "volcano", "tea stall", "bridge", "quicksand", "campfire", "tornado", "india gate", "eclipse", "black hole", "meteor",
+  "submarine", "hot air balloon", "bulldozer", "houseboat", "snake boat", "helicopter", "auto rickshaw", "pirate ship", "ufo", "rocket",
+
+  // Compound Words & Visual Puns
+  "firefighter", "butterfly", "sunflower", "raincoat", "snowball", "doghouse", "mailbox", "starfish", "catfish", "dragonfly",
+  "honeycomb", "teapot", "birdcage", "wheelchair", "ladybug", "earphones", "sunglasses", "handcuffs", "horseshoe", "keyhole",
+  "footprint", "fingerprint", "lightbulb", "seesaw", "time bomb", "fireworks", "iceberg", "waterfall", "rainbow", "jellybean",
+  
+  // Kerala Life
+  "porotta", "payasam", "pazham pori", "chaya", "lungi", "mundu", "ksrtc bus", "lottery seller", "power cut", "toddy shop",
+  "paddy field", "coconut tree", "rubber tapping", "karimeen", "gecko", "leech", "ammikkallu", "uruli", "bus conductor", "hartal",
+
+  // Kerala Festivals & Places
+  "onam", "vishu", "pookalam", "onathallu", "pulikali", "thrissur pooram", "vallam kali", "theyyam", "mohiniyattam", "chenda melam",
+  "kalaripayattu", "margamkali", "oppana", "uriyadi", "chinese fishing net", "bekal fort", "athirappilly waterfall", "tea estate", "hornbill", "nettipattam"
 ];
 
 // Only ONE room per server instance
