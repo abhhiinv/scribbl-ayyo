@@ -58,7 +58,7 @@ class NetworkDiscovery {
         const classes = this.getClassesCallback ? this.getClassesCallback() : [];
 
         this.mainService = this.bonjour.publish({
-            name: 'ClassGame Server',
+            name: 'Skribbl Ayyo Server',
             type: 'classgame',
             port: this.port,
             txt: {

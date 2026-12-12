@@ -1,4 +1,4 @@
-# ClassGame (v2.2.2)
+# Skribbl Ayyo (v2.2.2)
 
 A local multiplayer drawing and guessing game inspired by Skribbl.io. Players take turns drawing while others try to guess the word!
 
@@ -31,8 +31,8 @@ A local multiplayer drawing and guessing game inspired by Skribbl.io. Players ta
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/kalotrapezis/ClassGame.git
-cd ClassGame
+git clone https://github.com/kalotrapezis/Skribbl Ayyo.git
+cd Skribbl Ayyo
 ```
 
 2. Install server dependencies:

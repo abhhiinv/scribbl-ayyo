@@ -1,7 +1,7 @@
-# ClassGame Project Context
+# Skribbl Ayyo Project Context
 
 ## Project Overview
-**ClassGame** (v2.1.0) is a local network multiplayer drawing and guessing game (Skribbl.io clone) designed for classrooms.
+**Skribbl Ayyo** (v2.1.0) is a local network multiplayer drawing and guessing game (Skribbl.io clone) designed for classrooms.
 - **Goal:** Players take turns drawing words while others guess.
 - **Connectivity:** Local Area Network (LAN) via WebSocket (Socket.IO). No internet required.
 - **Platform:** Electron Desktop App (Host/Server) + Browser Clients (Players).

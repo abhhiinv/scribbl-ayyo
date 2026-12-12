@@ -1,9 +1,9 @@
 {
     "name": "classgame",
     "version": "2.2.2",
-    "description": "ClassGame - Local Network File Sharing for Education",
-    "productName": "ClassGame",
-    "author": "ClassGame Team",
+    "description": "Skribbl Ayyo - Local Network File Sharing for Education",
+    "productName": "Skribbl Ayyo",
+    "author": "Skribbl Ayyo Team",
     "main": "electron-main.js",
     "scripts": {
         "start": "electron-forge start",
@@ -17,8 +17,8 @@
     "config": {
         "forge": {
             "packagerConfig": {
-                "name": "ClassGame",
-                "executableName": "ClassGame",
+                "name": "Skribbl Ayyo",
+                "executableName": "Skribbl Ayyo",
                 "icon": "./assets/icon",
                 "arch": [
                     "x64",
@@ -29,7 +29,7 @@
                 {
                     "name": "@electron-forge/maker-squirrel",
                     "config": {
-                        "name": "ClassGame",
+                        "name": "Skribbl Ayyo",
                         "setupIcon": "./assets/icon.ico",
                         "loadingGif": "./assets/loading.gif"
                     }

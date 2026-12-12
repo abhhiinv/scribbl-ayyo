@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/jpeg" href="/game-logo.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClassGame</title>
+  <title>Skribbl Ayyo</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -14,7 +14,7 @@
     <!-- SCREEN: LANDING -->
     <div id="screen-landing" class="screen">
       <div class="landing-container">
-        <img src="/game-logo.jpg" alt="ClassGame Logo" class="game-logo-img">
+        <img src="/game-logo.jpg" alt="Skribbl Ayyo Logo" class="game-logo-img">
 
         <div class="login-panel">
           <div class="avatar-preview-container">

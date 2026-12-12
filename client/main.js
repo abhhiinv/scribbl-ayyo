@@ -22,7 +22,7 @@ if (isRedirectedClient) {
     console.log("Client connected via redirection!");
 }
 
-console.log(`Connecting to ClassGame server at: ${serverUrl}`);
+console.log(`Connecting to Skribbl Ayyo server at: ${serverUrl}`);
 
 // Detect if running in Electron app (vs browser)
 const isElectronApp = navigator.userAgent.toLowerCase().includes('electron');

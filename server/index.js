@@ -979,7 +979,7 @@ function startServer(port) {
       networkDiscovery.initialize(actualPort, () => {
         return [{
           id: 'main',
-          name: 'ClassGame', // Simple name for now
+          name: 'Skribbl Ayyo', // Simple name for now
           count: room.players.length
         }];
       });

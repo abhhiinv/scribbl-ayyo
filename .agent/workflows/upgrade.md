@@ -1,5 +1,5 @@
 ---
-description: Build, Test, and Release ClassGame
+description: Build, Test, and Release Skribbl Ayyo
 ---
 
 1. Run Tests

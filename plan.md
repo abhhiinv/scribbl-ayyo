@@ -6,7 +6,7 @@ I've found an existing project that is unusually close to what you're trying to 
 
 Best feature match
 
-# **ClassGame**
+# **Skribbl Ayyo**
 
 A local-network drawing and guessing game inspired by Skribbl.io.
 
@@ -53,7 +53,7 @@ GitHub+3
 
 
 
-**My proposal: use ClassGame as the starting codebase, retain its working game mechanics, and remove unnecessary components.**
+**My proposal: use Skribbl Ayyo as the starting codebase, retain its working game mechanics, and remove unnecessary components.**
 
 ## **1. Final architecture**
 
@@ -398,7 +398,7 @@ GitHub+1
 
 ### **Two final considerations**
 
-**Reliability:** ClassGame has very low public adoption (zero GitHub stars at the time checked) and describes itself as AI-vibecoded. I have inspected its source and configuration, but have not independently run or load-tested it. Treat it as a promising starting point, not a verified production-ready game.&#x20;
+**Reliability:** Skribbl Ayyo has very low public adoption (zero GitHub stars at the time checked) and describes itself as AI-vibecoded. I have inspected its source and configuration, but have not independently run or load-tested it. Treat it as a promising starting point, not a verified production-ready game.&#x20;
 
 [image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
 
@@ -418,7 +418,7 @@ GitHub+2
 
 Don't do all the modifications at once.
 
-1. Clone ClassGame.
+1. Clone Skribbl Ayyo.
 2. Install dependencies without Electron.
 3. Build the frontend.
 4. Start the server and connect your own phone.
