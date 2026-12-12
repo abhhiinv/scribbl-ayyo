@@ -1,0 +1,20 @@
+{
+    "name": "client",
+    "private": true,
+    "version": "2.2.2",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "dev:host": "vite --host",
+        "build": "vite build --outDir ../server/public --emptyOutDir",
+        "preview": "vite preview",
+        "test:ui": "playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.58.2",
+        "vite": "^7.2.4"
+    },
+    "dependencies": {
+        "socket.io-client": "^4.8.1"
+    }
+}
